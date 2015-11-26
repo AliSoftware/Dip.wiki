@@ -23,23 +23,33 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 
 ## The Roadmap
 
-### Version 4.0.0
+### Version 3.1.0
 
 #### New features
 
-- circular dependencies ([#11](../pull/11))
 - named first runtime argument in `resolve` methods ([#18](../issues/18))
-- throwing errors instead of `fatalError` (?)
-- registering/removing definitions  ([#11](../pull/11))
 
 #### Deprecations
 
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
 
-#### Obsoleted
+### Version 4.0.0
+
+#### New features
+
+- circular dependencies ([#11](../pull/11))
+- throwing errors instead of `fatalError` (?)
+- registering/removing definitions  ([#11](../pull/11))
+
+#### Deprecations
 
 _none_
+
+#### Obsoleted
+
+- `register(tag:instance:)`
+- `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
 
 ### Version 4.1.0
 
@@ -56,5 +66,4 @@ _none_
 
 #### Obsoleted
 
-- `register(tag:instance:)`
-- `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
+_none_
