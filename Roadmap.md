@@ -2,6 +2,8 @@ This page helps us discuss about the RoadMap of Dip, whether we plan to include 
 
 > TL;DR: [Jump to the Roadmap paragraph below](#the-roadmap)
 
+----
+
 ## How we manage Dip's RoadMap on GitHub
 
 ### GitHub Issues & Labels
@@ -20,6 +22,7 @@ We'll try to use GitHub Milestones to give an idea of the prioritization of the 
 
 _(Milestones dates might be given too, but in Open Source projects like Dip where people only contribute on their free time and when they have time, those dates are only informal, so don't rely too much on it)_
 
+----
 
 ## The Roadmap
 
@@ -59,8 +62,12 @@ _none_
 - auto-injection
 - multi-injection ([#14](../issues/14))
 - ~~default implementations with tags ([#20](../issues/20))~~
-- TagConvertible protocol (?)
+- `DipTagConvertible` protocol (?) [^1]
 
 #### Deprecations
 
 _none_
+
+----
+
+[^1]: _AliSoftware_: interesting idea, I like that. But probably low priority.
