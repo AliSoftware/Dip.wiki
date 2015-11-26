@@ -36,8 +36,8 @@ Obsoleted: none
 *Version 4.1.0*:
 
 New features:
-- auto-injections
-- multi-injections
+- auto-injection
+- multi-injection
 - default implementations with tags (?)
 - TagConvertible protocol (?)
 
@@ -46,4 +46,3 @@ Deprecations: none
 Obsoleted:
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
-
