@@ -37,8 +37,8 @@ Obsoleted: none
 
 New features:
 - auto-injection
-- multi-injection
-- default implementations with tags [#20](../issues/20)
+- multi-injection ([#14](../issues/14))
+- ~~default implementations with tags ([#20](../issues/20))~~
 - TagConvertible protocol (?)
 
 Deprecations: none
