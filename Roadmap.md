@@ -46,7 +46,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 
 _none_
 
-#### Obsoleted
+#### Obsoleted/Removed
 
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
@@ -61,9 +61,5 @@ _none_
 - TagConvertible protocol (?)
 
 #### Deprecations
-
-_none_
-
-#### Obsoleted
 
 _none_
