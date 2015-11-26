@@ -15,3 +15,35 @@ For example, Dip extensions for `UIKit` or AutoInjection mechanisms are examples
 We'll try to use GitHub Milestones to give an idea of the prioritization of the features and issues, especially a milestone by version. For example this will be used to tell in which version we expect to address each issue.
 
 _(Milestones dates might be given too, but in Open Source projects like Dip where people only contribute on their free time and when they have time, those dates are only informal, so don't rely too much on it)_
+
+
+### Roadmap
+
+*Version 4.0.0*:
+
+New features:
+- circular dependencies (#11)
+- named first runtime argument in `resolve` methods (#19)
+- throwing errors instead of `fatalError` ()
+- registering/removing definitions (#11)
+
+Deprecations:
+- `register(tag:instance:)`
+- `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
+
+Obsoleted: none
+
+*Version 4.1.0*:
+
+New features:
+- auto-injections
+- multi-injections
+- default implementations with tags (?)
+- TagConvertible protocol (?)
+
+Deprecations: none
+
+Obsoleted:
+- `register(tag:instance:)`
+- `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
+
