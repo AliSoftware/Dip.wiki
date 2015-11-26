@@ -27,6 +27,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 
 #### New features
 
+- `register(.Singleton,tag:) { … }` will replace `register(tag:instance:)`
 - named first runtime argument in `resolve` methods ([#18](../issues/18))
 
 #### Deprecations
