@@ -27,10 +27,10 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 
 #### New features
 
-- circular dependencies (#11)
-- named first runtime argument in `resolve` methods (#19)
-- throwing errors instead of `fatalError` ()
-- registering/removing definitions (#11)
+- circular dependencies ([#11](../pull/11))
+- named first runtime argument in `resolve` methods ([#18](../issues/18))
+- throwing errors instead of `fatalError` (?)
+- registering/removing definitions  ([#11](../pull/11))
 
 #### Deprecations
 
