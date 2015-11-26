@@ -1,6 +1,6 @@
 This page helps us discuss about the RoadMap of Dip, whether we plan to include some features or not, if some features deserve their own dedicated repository or will be integrated in Core, and if there is an rough date estimation on them
 
-> [Jump to the Roadmap paragraph below](#the-roadmap)
+> TL;DR: [Jump to the Roadmap paragraph below](#the-roadmap)
 
 ## How we manage Dip's RoadMap on GitHub
 
