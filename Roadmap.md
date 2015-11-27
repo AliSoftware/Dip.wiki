@@ -43,7 +43,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 #### New features
 
 - circular dependencies ([#11](../pull/11))
-- throwing errors instead of `fatalError` (?)
+- throwing errors instead of `fatalError` ([#15](../issues/15))
 - registering/removing definitions  ([#11](../pull/11))
 
 #### Deprecations
