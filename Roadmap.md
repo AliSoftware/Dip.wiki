@@ -26,7 +26,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 
 ## The Roadmap
 
-### Version 3.1.0
+### Version 3.1.0 :white_check_mark: 
 
 #### New features
 
@@ -43,8 +43,11 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 #### New features
 
 - circular dependencies ([#11](../pull/11))
-- throwing errors instead of `fatalError` ([#15](../issues/15))
 - registering/removing definitions  ([#11](../pull/11))
+
+#### Breaking Changes
+
+- throwing errors instead of `fatalError` ([#15](../issues/15))
 
 #### Deprecations
 
