@@ -38,7 +38,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
 
-### Version 4.0.0
+### Version 4.0.0 :soon: 
 
 #### New features
 
