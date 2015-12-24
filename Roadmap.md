@@ -38,7 +38,7 @@ _(Milestones dates might be given too, but in Open Source projects like Dip wher
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
 
-### Version 4.0.0 :soon: 
+### Version 4.0.0 :white_check_mark: 
 
 #### New features
 
@@ -58,14 +58,15 @@ _none_
 - `register(tag:instance:)`
 - `resolve(tag:_:)` and other `resolve` methods without named first runtime argument
 
-### Version 4.1.0
+### Version 4.1.0 :soon: 
 
 #### New features
 
-- auto-injection
+- auto-injection ([#13](../pull/13))
 - multi-injection ([#14](../issues/14))
 - ~~default implementations with tags ([#20](../issues/20))~~
 - `DipTagConvertible` protocol (?) [^1]
+- Thread safety is back ([#31](../pull/31))
 
 #### Deprecations
 
