@@ -68,6 +68,9 @@ _none_
 - `DipTagConvertible` protocol (?) [^1]
 - Thread safety is back ([#31](../pull/31))
 
+Dedicated Repo
+- storyboards integration
+
 #### Deprecations
 
 _none_
