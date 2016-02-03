@@ -65,7 +65,6 @@ _none_
 - auto-injection ([#13](../pull/13))
 - ~~multi-injection ([#14](../issues/14))~~
 - ~~default implementations with tags ([#20](../issues/20))~~
-- `DipTagConvertible` protocol (?) [^1]
 - Thread safety is back ([#31](../pull/31))
 
 Dedicated Repo
@@ -79,6 +78,7 @@ _none_
 
 #### New features
 - Swift Package Manager support ([#30](../issues/30))
+- `DipTagConvertible` protocol (?) [^1]
 
 ----
 
