@@ -75,6 +75,11 @@ Dedicated Repo
 
 _none_
 
+### Version 4.1.0 :soon: 
+
+#### New features
+- Swift Package Manager support ([#30](../issues/30))
+
 ----
 
 [^1]: _AliSoftware_: interesting idea, I like that. But probably low priority.
