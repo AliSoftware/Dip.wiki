@@ -82,4 +82,4 @@ _none_
 
 ----
 
-[^1]: _AliSoftware_: interesting idea, I like that. But probably low priority.
+[^1]: _AliSoftware_: interesting idea, I like that. But probably low priority. _Ilya_: After implementing such protocol I fill like using `Tag` in `DependencyContainer` methods is just more clear for consumers. The only value such protocol will add is ability to pass some values as tags without calling `tag` property on them. Not a big win. So I think it does not worth it.
