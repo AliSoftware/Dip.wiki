@@ -78,7 +78,8 @@ _none_
 
 #### New features
 - Swift Package Manager support ([#30](../issues/30))
-- `DipTagConvertible` protocol (?) [^1]
+- ~~`DipTagConvertible` protocol (?) [^1]~~
+- Linux compatibility ([#44](../issues/44))
 
 ----
 
