@@ -8,7 +8,7 @@ If you use storyboards and segues to instantiate view controller then you don't 
 
 ![](https://github.com/AliSoftware/Dip-UI/blob/master/adding-dip-tag-in-ib.png?raw=true)
 
-- when you configure you container you need to register view controller using the tag that you used for `dipTag` attribute in Interface Builder. Provide `resolveDependencies` block that will perform property injection (you can also use [auto-injection](../auto-injection))
+- when you configure you container you need to register view controller using the tag that you used for `dipTag` attribute in Interface Builder. Provide `resolveDependencies` block that will perform property injection (you can also use [auto-injection](wiki/auto-injection))
 
 ```swift
 container.register(tag: "myVC") { MyViewController() }
