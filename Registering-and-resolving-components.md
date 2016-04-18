@@ -102,3 +102,15 @@ Sometimes in tests you may need to register some mock implementation of the depe
 ### Bootstrapping
 
 You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove some definitions from the container, you will only be able to completely reset it.
+
+### Thread safety
+
+`DependencyContainer` is thread safe, you can register and resolve components from different threads. 
+Still we encourage you to register components in the main thread early in the application lifecycle to prevent race conditions when you try to resolve component from one thread while it was not yet registered in container by another thread.
+
+### Errors
+
+The resolve operation has a potential to fail because you can use the wrong type, factory or a wrong tag. For that reason Dip throws a `DipError` if it fails to resolve a type. Thus when calling `resolve` you need to use a `try` operator. 
+
+There are very rare use cases when your application can recover from this kind of error. In most of the cases you can use `try!` to cause an exception at runtime if error was thrown or `try?` if a dependency is optional. This way `try!` serves as an additional mark for developers that resolution can fail. 
+Dip also provides helpful descriptions for errors that can occur when you call `resolve`.
