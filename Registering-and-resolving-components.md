@@ -94,3 +94,11 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 ```
 
 > It is not the same as what "method injection" usually means in context of dependency injection.
+
+### Resetting container
+
+Sometimes in tests you may need to register some mock implementation of the dependency just for one test. Then in `tearDown` method you can reset the container and configure it again in `setUp` method. You can also remove or add individual definitions. 
+
+### Bootstrapping
+
+You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove some definitions from the container, you will only be able to completely reset it.
