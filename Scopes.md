@@ -1,4 +1,4 @@
-Dip provides 4 _scopes_ that you can use to register dependencies:
+Dip provides 4 _scopes_ (or _life-time strategies_) that you can use to register dependencies:
 
 * The `.Prototype` scope will make the `DependencyContainer` resolve your type as __a new instance every time__ you call `resolve`. It's a default scope.
 * The `.ObjectGraph` scope is like `.Prototype` scope but it will make the `DependencyContainer` to reuse resolved instances during one call to `resolve` method. When this call returns all resolved insances will be discarded and next call to `resolve` will produce new instances. This scope _must_ be used to properly resolve circular dependencies.
