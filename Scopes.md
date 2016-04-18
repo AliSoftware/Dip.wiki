@@ -14,4 +14,4 @@ container.register(.Singleton) { ServiceImp() as Service }
 
 > Note: `.Singleton` and `.EagerSingleton` scopes are not the same as singleton pattern. There will be only one instance of the component registered with these scopes per container. But they will be not shared between containers and you will be able to create another instance manually.
 
-> Warning: Make sure that components registered with `.ObjectGraph`, `.Singleton` or `.EagerSingleton` scope are thread-safe or are used only in single thread.
+> Warning: Make sure that components registered with `.ObjectGraph`, `.Singleton` or `.EagerSingleton` scope are thread-safe or are accessed only from a single thread.
