@@ -1,6 +1,6 @@
 Dip provides 4 _scopes_ (or _life-time strategies_) that you can use to register dependencies:
 
-* The `.Prototype` scope will make the `DependencyContainer` resolve your type as __a new instance every time__ you call `resolve`. It's a default scope.
+* The `.Prototype` scope will make the `DependencyContainer` resolve your type as _a new instance every time_ you call `resolve`. It's a default scope.
 * The `.ObjectGraph` scope is like `.Prototype` scope but it will make the `DependencyContainer` to reuse resolved instances during one call to `resolve` method. When this call returns all resolved insances will be discarded and next call to `resolve` will produce new instances. This scope _must_ be used to properly resolve circular dependencies.
 * The `.Singleton` and `.EagerSingleton` scopes will make the `DependencyContainer` retain the instance once resolved the first time, and reuse it in the next calls to `resolve` during the container lifetime. `.EagerSingleton` scope makes the `DependencyContainer` to resolve dependencies registered with this scope when you call `bootstrap` method.
 
