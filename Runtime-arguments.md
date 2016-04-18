@@ -8,7 +8,7 @@ let network = try! container.resolve(withArguments: "http://prod.myapi.com/api/"
 
 * Dip supports up to six runtime arguments. If that is not enougth you can extend `DependencyContainer` to support more arguments. However, if you find yourself thinking about adding more runtime arguments, stop and think about your design instead. Having too many dependencies could be a sign of some problem in your architecture, so we strongly suggest that you refrain from doing so; six runtime arguments is already a lot.
 
-* Types, number and order of arguments matters and you can register different factories with different set of runtime arguments for the same protocol. To resolve using one of this factory you will need to pass runtime arguments of the same types, number and in the same order to resolve as you used in register method.
+* Types, number and order of arguments matters and you can register different factories with different set of runtime arguments for the same protocol. To resolve using one of this factory you will need to pass runtime arguments of the same types, number and in the same order to `resolve` as you used in `register` method.
 
 * Always explicitly specify types of runtime arguments. It will make your registrations more clear and will help you to avoid mistakes when Swift type inference will infer argument's type as `Optional`. The following code will fail to resolve `URLSessionNetworkLayer` because Swift type system will infer factory argument type as `String?`, but `String` value is provided to `resolve`:
 
