@@ -1,0 +1,96 @@
+### Creating a container
+
+First you need to create an instance of the container and store a reference to it somewhere (most likely in your AppDelegate). When creating container you can use optional configuration block to concentrate all registrations inside it (all registrations should be performed at once easy in application lifecycle).
+
+```swift
+let container: DependencyContainer = {
+  let container = DependencyContainer()
+  ...
+  return container
+}()
+
+let container = DependencyContainer() { container in
+  ...
+}
+```
+
+### Registering components
+
+To register component in the container use `register` method. You need to provide a factory that creates the instance, scope of that component and optionally - tag to associate this definition with (see [Named definitions](Named-definitions))
+
+```swift
+let container = DependencyContainer()
+container.register(scope: .Prototype) { ServiceImp() as Service }
+```
+
+Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `.Prototype` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default value.
+
+### Resolving components
+
+To resolve this type use `resolve` method:
+
+```swift
+let service = try! container.resolve() as Service
+```
+
+Before container can serve you dependencies they all should be registered in the container. If you try to resolve type that was not registered in the container it will throw an error `DipError.DefinitionNotFound`:
+
+```swift
+let container = DependencyContainer()
+let service = try! container.resolve() as Service
+
+//fatal error: 'try!' expression unexpectedly raised an error: No definition registered for type: (Service in _5289435687F974F24C6B5A402DF2A59E), factory: () throws -> (Service in _5289435687F974F24C6B5A402DF2A59E), tag: nil.
+//Check the tag, type you try to resolve, number, order and types of runtime arguments passed to `resolve()` and match them with registered factories for type (Service in _5289435687F974F24C6B5A402DF2A59E).: file ...
+```
+
+### Constructor injection
+
+If you use constructor injection you can use container to resolve dependencies right inside factory block:
+
+```swift
+container.register() { try ServiceImp(repository: container.resolve()) as Service}
+```
+
+If you component depends on some runtime value which is unknown at the moment of registration you can register factory that accepts it as parameter (see [Runtime arguments](runtime-argumetns)):
+
+```swift
+container.register() { (url: String) in ServiceImp(url: url) as Service }
+```
+
+If all the constructor dependencies are also registered in the container you can use [auto-wiring](auto-wiring).
+
+### Property injection
+
+`register` method will return a "definition" which describes how the component should be created. You can not do much with that object but optionally you can provide it a block that will be called after instance is created by container. In this block you can perform property injection. You can set this block only once per definition.
+
+```swift
+container.register(scope: .Prototype) { ServiceImp() as Service }
+  .resolveDependencies { container, service in 
+    service.repository = try container.resolve() as ServiceRepository
+}
+```
+
+You can also do the same just within a factory block:
+
+```swift
+container.register(scope: .Prototype) { () -> Service in
+  let service = ServiceImp()
+  service.repository = try container.resolve() as ServiceRepository
+  return service
+}
+```
+
+But with `resolveDependencies` block registration looks cleaner.
+
+### Method injection
+When component is resolved you can call any method on it providing its dependency resolved my the container. You can do that either in factory block or `resolveDependencies` block.
+
+```swift
+container.register(scope: .Prototype) { ServiceImp() as Service }
+  .resolveDependencies { container, service in 
+    service.repository = try container.resolve() as ServiceRepository
+    service.doSomething(withSomething: container.resolve())
+}
+```
+
+> It is not the same as what "method injection" usually means in context of dependency injection.
