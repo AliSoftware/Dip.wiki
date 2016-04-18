@@ -51,7 +51,7 @@ If you use constructor injection you can use container to resolve dependencies r
 container.register() { try ServiceImp(repository: container.resolve()) as Service}
 ```
 
-If you component depends on some runtime value which is unknown at the moment of registration you can register factory that accepts it as parameter (see [Runtime arguments](runtime-argumetns)):
+If you component depends on some runtime value which is unknown at the moment of registration you can register factory that accepts it as parameter (see [Runtime arguments](Runtime-arguments)):
 
 ```swift
 container.register() { (url: String) in ServiceImp(url: url) as Service }
