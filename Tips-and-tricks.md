@@ -41,6 +41,12 @@ container.register(tag: Services.Outlook) { OutlookService() as ThirdPartyEmailS
 let allServices: [ThirdPartyEmailService] = try Services.allValues.map({ try container.resolve(tag: $0) })
 ```
 
+####Registering values
+TODO
+
+####Service local anti-pattern
+TODO
+
 ####Implementing composition root
 TODO
 
