@@ -42,10 +42,31 @@ let allServices: [ThirdPartyEmailService] = try Services.allValues.map({ try con
 ```
 
 ####Registering values
-TODO
 
-####Service local anti-pattern
-TODO
+You can easily register value types or any "primitive" values in a container:
+
+```swift
+container.register(tag: "api") { NSURL(string: ...)! }
+container.register { try APIClientImp(url: container.resolve(tag: "api") as NSURL) as APIClient }
+
+let container = try! container.resolve(tag: "api") as APIClient
+```
+
+This will perfectly fit auto-wiring:
+
+```swift
+container.register(tag: "api") { NSURL(string: ...)! }
+container.register { try APIClientImp(url: $0) as APIClient }
+
+let container = try! container.resolve(tag: "api") as APIClient
+```
+
+> Note: here api client does not really depend on runtime value, it depends on "configuration" value which is not intended to be changed during application runtime. Do not use this technique if your component depends on dynamic runtime values.
+
+####Service locator anti-pattern
+
+When using any DI container it is very easy to end up with [Service Locator anti-pattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorisanAnti-Pattern/). Service locator is some service that you query for dependencies instead of creating them manually. It may seem that it is the same as DI container. And it is really can be implemented as DI container. The difference that makes it an anti-pattern is how you use it. When you access DI container directly from you classes instead of passing dependencies to it through constructor, property or method injection - you are making it a service locator.
+Instead you should access container directly only inside [composition root](http://blog.ploeh.dk/2011/07/28/CompositionRoot/). So this tip is do not use DI container as Service locator.
 
 ####Implementing composition root
 TODO
