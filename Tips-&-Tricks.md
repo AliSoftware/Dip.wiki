@@ -23,22 +23,6 @@ container.register { keychain as KeychainService }
 
 Note that scope will be ignored in this case and this component will be always resolved to the registered instance, making it equivalent to `.Singleton` scope.
 
-####Resolving multiple instances
-
-With [named definitions](named-definitions) you can register alternative implementations for the same protocol. Here is how you can resolve all of them as array:
-
-```swift
-enum Services: String, DependencyTagConvertible {
-  case GMail, Yahoo, Outlook
-  let allValues: [Services] = [.GMail, .Yahoo, .Outlook]
-}
-container.register(tag: Services.GMail) { GmailService() as ThirdPartyEmailService }
-container.register(tag: Services.Yahoo) { YahooService() as ThirdPartyEmailService }
-container.register(tag: Services.Outlook) { OutlookService() as ThirdPartyEmailService }
-
-let allServices: [ThirdPartyEmailService] = try Services.allValues.map({ try container.resolve(tag: $0) })
-```
-
 ####Registering values
 
 You can easily register value types or any "primitive" values in a container:
@@ -60,6 +44,22 @@ let container = try! container.resolve(tag: "api") as APIClient
 ```
 
 > Note: here api client does not really depend on runtime value, it depends on "configuration" value which is not intended to be changed during application runtime. Do not use this technique if your component depends on dynamic runtime values.
+
+####Resolving multiple instances
+
+With [named definitions](named-definitions) you can register alternative implementations for the same protocol. Here is how you can resolve all of them as array:
+
+```swift
+enum Services: String, DependencyTagConvertible {
+  case GMail, Yahoo, Outlook
+  let allValues: [Services] = [.GMail, .Yahoo, .Outlook]
+}
+container.register(tag: Services.GMail) { GmailService() as ThirdPartyEmailService }
+container.register(tag: Services.Yahoo) { YahooService() as ThirdPartyEmailService }
+container.register(tag: Services.Outlook) { OutlookService() as ThirdPartyEmailService }
+
+let allServices: [ThirdPartyEmailService] = try Services.allValues.map({ try container.resolve(tag: $0) })
+```
 
 ####Service locator anti-pattern
 
