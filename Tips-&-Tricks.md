@@ -1,5 +1,3 @@
-### Tips and tricks
-
 ####Runtime arguments and auto-wiring
 
 When using [auto-wiring](auto-wiring) we effectively create definition with a factory that accepts runtime arguments, so that there are two ways to resolve the component - with auto-wiring just calling `resolve()` or by calling `resolve(withArguments:...)` and providing those runtime arguments. To make an intention clear specify names and types of dependencies that are supposed to be passed as arguments to `resolve(withArguments:)` and not resolved by auto-wiring.
