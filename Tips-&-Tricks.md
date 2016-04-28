@@ -71,3 +71,19 @@ TODO
 
 ####Constructor over-injection
 TODO
+
+####Separating configuration from usage
+
+All the configuration should be done in composition root and only there. But composition root should not contain any other application logic. If you need to perform some actions using dependencies when they are resolved you can use `Resolvable` protocol or do the same by your own means (if you don't want to reference Dip outside composition root).
+
+```swift
+//MyViewController.swift
+import Dip
+extension MyViewController: Resolvable {
+  func didResolveDependencies() {
+    //do something with dependencies
+  }
+}
+```
+
+`didResolveDependencies` callback will be called on all resolved instances that conform to `Resolvable` protocol in the reverse order. That means that the last resolved instance will receive a callback first.
