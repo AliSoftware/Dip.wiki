@@ -51,7 +51,7 @@ If you use constructor injection you can use container to resolve dependencies r
 container.register() { try ServiceImp(repository: container.resolve()) as Service}
 ```
 
-If you component depends on some runtime value which is unknown at the moment of registration you can register factory that accepts it as parameter (see [Runtime arguments](Runtime-arguments)):
+If your component depends on some runtime value which is unknown at the moment of registration you can register factory that accepts it as a parameter (see [Runtime arguments](Runtime-arguments)):
 
 ```swift
 container.register() { (url: String) in ServiceImp(url: url) as Service }
@@ -70,7 +70,7 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 }
 ```
 
-You can also do the same just within a factory block:
+You can also do the same right within a factory block:
 
 ```swift
 container.register(scope: .Prototype) { () -> Service in
@@ -83,7 +83,7 @@ container.register(scope: .Prototype) { () -> Service in
 But with `resolveDependencies` block registration looks cleaner.
 
 ### Method injection
-When component is resolved you can call any method on it providing its dependency resolved my the container. You can do that either in factory block or `resolveDependencies` block.
+When component is resolved you can call any method on it providing its dependency resolved by the container. You can do that either in factory block or `resolveDependencies` block.
 
 ```swift
 container.register(scope: .Prototype) { ServiceImp() as Service }
@@ -93,15 +93,15 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 }
 ```
 
-> It is not the same as what "method injection" usually means in context of dependency injection.
+> It is not the same as what "method injection" means in context of Dependency Injection.
 
 ### Resetting container
 
-Sometimes in tests you may need to register some mock implementation of the dependency just for one test. Then in `tearDown` method you can reset the container and configure it again in `setUp` method. You can also remove or add individual definitions. 
+Sometimes in tests you may need to register some mock implementation of the dependency just for one test. Then in `tearDown` method you can reset the container and configure it again in `setUp` method. You can also remove or add individual definitions. Use these methods only in tests, not in production code.
 
 ### Bootstrapping
 
-You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove some definitions from the container, you will only be able to completely reset it.
+You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove definitions from the container, you will only be able to completely reset it.
 
 ### Thread safety
 
