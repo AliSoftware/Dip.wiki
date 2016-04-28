@@ -79,13 +79,13 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 
 ### Resolving components
 
-To resolve this type use `resolve` method:
+To resolve a type use `resolve` method:
 
 ```swift
 let service = try! container.resolve() as Service
 ```
 
-Before container can serve you dependencies they all should be registered in the container. If you try to resolve type that was not registered in the container it will throw an error `DipError.DefinitionNotFound`:
+Before container can serve you dependencies they all should be registered in the container. If you try to resolve a type that was not registered in the container it will throw an error `DipError.DefinitionNotFound`:
 
 ```swift
 let container = DependencyContainer()
