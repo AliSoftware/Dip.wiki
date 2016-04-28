@@ -25,24 +25,6 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 
 Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `.Prototype` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default value.
 
-### Resolving components
-
-To resolve this type use `resolve` method:
-
-```swift
-let service = try! container.resolve() as Service
-```
-
-Before container can serve you dependencies they all should be registered in the container. If you try to resolve type that was not registered in the container it will throw an error `DipError.DefinitionNotFound`:
-
-```swift
-let container = DependencyContainer()
-let service = try! container.resolve() as Service
-
-//fatal error: 'try!' expression unexpectedly raised an error: No definition registered for type: (Service in _5289435687F974F24C6B5A402DF2A59E), factory: () throws -> (Service in _5289435687F974F24C6B5A402DF2A59E), tag: nil.
-//Check the tag, type you try to resolve, number, order and types of runtime arguments passed to `resolve()` and match them with registered factories for type (Service in _5289435687F974F24C6B5A402DF2A59E).: file ...
-```
-
 ### Constructor injection
 
 If you use constructor injection you can use container to resolve dependencies right inside factory block:
@@ -94,6 +76,24 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 ```
 
 > It is not the same as what "method injection" means in context of Dependency Injection.
+
+### Resolving components
+
+To resolve this type use `resolve` method:
+
+```swift
+let service = try! container.resolve() as Service
+```
+
+Before container can serve you dependencies they all should be registered in the container. If you try to resolve type that was not registered in the container it will throw an error `DipError.DefinitionNotFound`:
+
+```swift
+let container = DependencyContainer()
+let service = try! container.resolve() as Service
+
+//fatal error: 'try!' expression unexpectedly raised an error: No definition registered for type: (Service in _5289435687F974F24C6B5A402DF2A59E), factory: () throws -> (Service in _5289435687F974F24C6B5A402DF2A59E), tag: nil.
+//Check the tag, type you try to resolve, number, order and types of runtime arguments passed to `resolve()` and match them with registered factories for type (Service in _5289435687F974F24C6B5A402DF2A59E).: file ...
+```
 
 ### Resetting container
 
