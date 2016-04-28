@@ -26,7 +26,7 @@ let client = try! container.resolve() as Client
 
 ```
 
-Auto-Injected properties are required by default, so if container fails to resolve one of them it will fail to resolve the whole object graph. You can make it optional providing `false` value for `required` in `Injected` or `InjectedWeak` constructor.
+Auto-Injected properties are required by default, so if container fails to resolve one of them it will fail to resolve the whole object graph. You can make it optional providing `false` value for `required` parameter in `Injected` or `InjectedWeak` constructor.
 
 Auto-injection is performed as a last step in resolve process for each instance, after `resolveDependencies` block of corresponding definition is called.
 
