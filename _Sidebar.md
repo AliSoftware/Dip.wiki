@@ -6,4 +6,4 @@
 * [Auto-wiring](auto-wiring)
 * [Auto-injection](auto-injection)
 * [Storyboards integration](storyboards-integration)
-* [Tips & Tricks](Tips-and-tricks)
+* [Tips & Tricks](Tips-&-Tricks)
