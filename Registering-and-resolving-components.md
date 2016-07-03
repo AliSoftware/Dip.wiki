@@ -23,7 +23,14 @@ let container = DependencyContainer()
 container.register(scope: .Prototype) { ServiceImp() as Service }
 ```
 
-Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `.Prototype` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default value.
+Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `.Prototype` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default scope.
+
+If you want to register component as a concrete type you can omit `as` operator or provide initializer as a factory parameter instead of using closure:
+
+```swift
+container.register { ServiceImp() }
+container.register(factory: ServiceImp.init)
+```
 
 ### Constructor injection
 
