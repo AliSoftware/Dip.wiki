@@ -5,5 +5,6 @@
 * [Circular dependencies](circular-dependencies)
 * [Auto-wiring](auto-wiring)
 * [Auto-injection](auto-injection)
+* [Type-forwarding](type-forwarding)
 * [Storyboards integration](storyboards-integration)
 * [Tips & Tricks](Tips-&-Tricks)
