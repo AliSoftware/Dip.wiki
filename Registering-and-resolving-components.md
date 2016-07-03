@@ -102,6 +102,12 @@ let service = try! container.resolve() as Service
 //Check the tag, type you try to resolve, number, order and types of runtime arguments passed to `resolve()` and match them with registered factories for type (Service in _5289435687F974F24C6B5A402DF2A59E).: file ...
 ```
 
+You can use weakly typed `resolve` methods if a type that you want to resolve is unknown at compile time:
+
+```swift
+let service = try! container.resolve(Service.self) as! Service
+```
+
 ### Resetting container
 
 Sometimes in tests you may need to register some mock implementation of the dependency just for one test. Then in `tearDown` method you can reset the container and configure it again in `setUp` method. You can also remove or add individual definitions. Use these methods only in tests, not in production code.
