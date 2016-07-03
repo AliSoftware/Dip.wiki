@@ -5,12 +5,14 @@ When using [auto-wiring](auto-wiring) we effectively create definition with a fa
 ```swift
 //use such registration style when you plan to use auto-wiring to resolve `APIClient`
 container.register { APIClientImp(credentialsStorage: $0) as APIClient }
+//this style can be an alternative for concrete components
+container.register(factory: APIClientImp.init)
 
 //use such registration style when you plan to pass dependency as runtime argument
 container.register { (url: NSURL) in APIClientImp(url: url) as APIClient }
 ```
 
-When you will read your configuration after some time the intention will be clear for you. Also you will directly see what are the types of runtime arguments.
+When you will read your configuration after some time the intention will be clear for you. Also you can add parameters type annotations what will also improve readability and compile speed.
 
 ####Registering existing instances
 
@@ -43,8 +45,6 @@ container.register { try APIClientImp(url: $0) as APIClient }
 let container = try! container.resolve(tag: "api") as APIClient
 ```
 
-> Note: here api client does not really depend on runtime value, it depends on "configuration" value which is not intended to be changed during application runtime. Do not use this technique if your component depends on dynamic runtime values.
-
 ####Resolving multiple instances
 
 With [named definitions](named-definitions) you can register alternative implementations for the same protocol. Here is how you can resolve all of them as array:
@@ -58,7 +58,7 @@ container.register(tag: Services.GMail) { GmailService() as ThirdPartyEmailServi
 container.register(tag: Services.Yahoo) { YahooService() as ThirdPartyEmailService }
 container.register(tag: Services.Outlook) { OutlookService() as ThirdPartyEmailService }
 
-let allServices: [ThirdPartyEmailService] = try Services.allValues.map({ try container.resolve(tag: $0) })
+let allServices: [ThirdPartyEmailService] = try Services.allValues.map(container.resolve(tag:))
 ```
 
 ####Service locator anti-pattern
