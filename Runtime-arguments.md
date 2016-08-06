@@ -1,7 +1,7 @@
 Sometimes you need to register components that depend on some runtime arguments. For that you can register this component with a factory that accepts this parameter. When you resolve this component you will need to provide a value for this argument and it will be propagated to the factory:
 
 ```swift
-container.register() { (url: String) URLSessionNetworkLayer(baseURL: url) as NetworkLayer  }
+container.register() { (url: String) in URLSessionNetworkLayer(baseURL: url) as NetworkLayer  }
 
 let network = try! container.resolve(withArguments: "http://prod.myapi.com/api/") as NetworkLayer
 ```
