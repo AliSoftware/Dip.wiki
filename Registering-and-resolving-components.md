@@ -8,8 +8,15 @@ let container: DependencyContainer = {
   ...
   return container
 }()
+```
 
+Optionally you pass configuration closure to container's constructor:
+
+> Note: if you need to reference container when registering any components you should used unowned reference to avoid retain cycles.
+
+```swift
 let container = DependencyContainer() { container in
+  unowned let container = container
   ...
 }
 ```
