@@ -6,6 +6,6 @@
 * [Auto-wiring](auto-wiring)
 * [Auto-injection](auto-injection)
 * [Type-forwarding](type-forwarding)
-* [Containers collaboration](containers-collaboration)
+* [Containers collaboration](configuration)
 * [Storyboards integration](storyboards-integration)
 * [Tips & Tricks](Tips-&-Tricks)
