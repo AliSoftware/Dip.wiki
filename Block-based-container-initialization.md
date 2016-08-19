@@ -18,3 +18,11 @@ let container = DependencyContainer { container in
 }
 ```
 
+> Warning: When using this style of container initialization if you need to reference container inside factories that are registered in this container make sure you don't create retain cycles. You can do that by using `weak`/`unowned` reference to the container:
+
+```swift
+let container = DependencyContainer { container in
+    unowned let container = container
+    container.register { //it is safe now to reference container here }
+}
+```
