@@ -1,11 +1,11 @@
-Circular dependency is the situation when you have two components referencing each other. Generally you should avoid that. But _Dip_ can help you to resolve circular dependencies. For that you need to register your components with `ObjectGraph` scope, so that they will be reused in a single object graph, and use `resolveDependencies` method of `DefinitionOf` returned by `register` method:
+Circular dependency is the situation when you have two components referencing each other. Generally you should avoid that. But _Dip_ can help you to resolve circular dependencies. For that you need to register your components with `Shared` scope, so that they will be reused in a single object graph, and use `resolveDependencies` method of `DefinitionOf` returned by `register` method:
 
 ```swift
-container.register(.ObjectGraph) {
+container.register(.Shared) {
     try ClientImp(server: container.resolve() as Server) as Client 
 }
 
-container.register(.ObjectGraph) { ServerImp() as Server }
+container.register(.Shared) { ServerImp() as Server }
     .resolveDependencies { container, server in 
         server.client = try container.resolve() as Client
 }
