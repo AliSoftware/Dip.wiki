@@ -19,8 +19,8 @@ class ClientImp: Client {
     var server: Server? { get { return injectedServer.value} }
 }
 
-container.register(.ObjectGraph) { ServerImp() as Server }
-container.register(.ObjectGraph) { ClientImp() as Client }
+container.register(.Shared) { ServerImp() as Server }
+container.register(.Shared) { ClientImp() as Client }
 
 let client = try! container.resolve() as Client
 
