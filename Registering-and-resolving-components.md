@@ -18,10 +18,10 @@ To register component in the container use `register` method. You need to provid
 
 ```swift
 let container = DependencyContainer()
-container.register(scope: .Prototype) { ServiceImp() as Service }
+container.register(.Unique) { ServiceImp() as Service }
 ```
 
-Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `.Prototype` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default scope.
+Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `Unique` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default scope.
 
 If you want to register component as a concrete type you can omit `as` operator or provide initializer as a factory parameter instead of using closure:
 
@@ -51,7 +51,7 @@ If all the constructor dependencies are also registered in the container you can
 `register` method will return a "definition" which describes how the component should be created. You can not do much with that object but optionally you can provide it a block that will be called after instance is created by container. In this block you can perform property injection. You can set this block only once per definition.
 
 ```swift
-container.register(scope: .Prototype) { ServiceImp() as Service }
+container.register(.Unique) { ServiceImp() as Service }
   .resolveDependencies { container, service in 
     service.repository = try container.resolve() as ServiceRepository
 }
@@ -60,7 +60,7 @@ container.register(scope: .Prototype) { ServiceImp() as Service }
 You can also do the same right within a factory block:
 
 ```swift
-container.register(scope: .Prototype) { () -> Service in
+container.register(.Unique) { () -> Service in
   let service = ServiceImp()
   service.repository = try container.resolve() as ServiceRepository
   return service
@@ -73,7 +73,7 @@ But with `resolveDependencies` block registration looks cleaner.
 When component is resolved you can call any method on it providing its dependency resolved by the container. You can do that either in factory block or `resolveDependencies` block.
 
 ```swift
-container.register(scope: .Prototype) { ServiceImp() as Service }
+container.register(.Unique) { ServiceImp() as Service }
   .resolveDependencies { container, service in 
     service.repository = try container.resolve() as ServiceRepository
     service.doSomething(withSomething: container.resolve())
