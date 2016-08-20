@@ -18,7 +18,7 @@ container.register(tag: "myVC") { MyViewController() }
 - set the container as the one to be used for components created from storyboard (you can use it not only for view controllers but for any `NSObject` that you put on storyboard)
 
 ```swift
-DependencyContainer.uiContainer = container
+DependencyContainer.uiContainers = [container]
 ```
 
 - make your view controller to conform to `StoryboardInstantiatable`. You don't need to add anything to conform to this protocol, because Dip-UI already provides the default implementation for `NSObject` (check Dip-UI [readme](https://github.com/AliSoftware/Dip-UI/blob/master/README.md) for more info about `StoryboardInstantiatable`).
