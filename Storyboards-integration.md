@@ -26,3 +26,5 @@ DependencyContainer.uiContainers = [container]
 ```swift
 extension MyViewController: StoryboardInstantiatable { }
 ```
+
+> Tip: You can use `Nil` type for `dipTag` and register view controller without tag.
