@@ -3,6 +3,7 @@
 * [Named definitions](named-definitions)
 * [Runtime arguments](runtime-arguments)
 * [Circular dependencies](circular-dependencies)
+* [Resolving optionals](resolving-optionals)
 * [Auto-wiring](auto-wiring)
 * [Auto-injection](auto-injection)
 * [Type-forwarding](type-forwarding)
