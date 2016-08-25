@@ -16,6 +16,8 @@ let presenter = try! container.resolve() as Presenter
 
 Auto-wiring uses Swift Type Inference to infer types of constructor arguments and if they all are registered in container, they will be automatically resolved.
 
+> Note: it also can [handle optional dependencies](resolving-optionals)
+
 At the same time you are able to resolve the component using runtime arguments:
 
 ```swift
