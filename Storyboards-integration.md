@@ -12,7 +12,7 @@ If you use storyboards and segues to instantiate view controllers then you don't
 
 ```swift
 container.register(tag: "myVC") { MyViewController() }
-  .resolveDependencies { container, controller in ... }
+  .resolvingProperties { container, controller in ... }
 ```
 
 - set the container as the one to be used for components created from storyboard (you can use it not only for view controllers but for any `NSObject` that you put on storyboard)
