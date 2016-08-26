@@ -3,7 +3,7 @@ Sometimes you need to register components that depend on some runtime arguments.
 ```swift
 container.register() { (url: String) in URLSessionNetworkLayer(baseURL: url) as NetworkLayer  }
 
-let network = try! container.resolve(withArguments: "http://prod.myapi.com/api/") as NetworkLayer
+let network = try! container.resolve(arguments: "http://prod.myapi.com/api/") as NetworkLayer
 ```
 
 * Dip supports up to six runtime arguments. If that is not enougth you can extend `DependencyContainer` to support more arguments. However, if you find yourself thinking about adding more runtime arguments, stop and think about your design instead. Having too many dependencies could be a sign of some problem in your architecture, so we strongly suggest that you refrain from doing so; six runtime arguments is already a lot.
@@ -20,12 +20,13 @@ class URLSessionNetworkLayer {
 container.register() { url in URLSessionNetworkLayer(baseURL: url) as NetworkLayer  }
 
 //this will throw an error
-let network = try! container.resolve(withArguments: "http://prod.myapi.com/api/") as NetworkLayer
+let network = try! container.resolve(arguments: "http://prod.myapi.com/api/") as NetworkLayer
 
 container.register() { (url: String) in URLSessionNetworkLayer(baseURL: url) as NetworkLayer  }
 
 //this will successfully resolve
-let network = try! container.resolve(withArguments: "http://prod.myapi.com/api/") as NetworkLayer
+let network = try! container.resolve(arguments: "http://prod.myapi.com/api/") as NetworkLayer
 
 ```
 
+> Warning: container does not check values of runtime arguments when resolving components. So if you try to resolve new instance with another values of runtime arguments you may get back the same instance as before depending on the scope used to register its type (`Shared` or only of singleton scopes)
