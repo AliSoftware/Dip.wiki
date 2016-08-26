@@ -1,18 +1,39 @@
 ###Runtime arguments and auto-wiring
 
-When using [auto-wiring](auto-wiring) we effectively create definition with a factory that accepts runtime arguments, so that there are two ways to resolve the component - with auto-wiring just calling `resolve()` or by calling `resolve(withArguments:...)` and providing those runtime arguments. To make an intention clear specify names and types of dependencies that are supposed to be passed as arguments to `resolve(withArguments:)` and not resolved by auto-wiring.
+When using [auto-wiring](auto-wiring) we effectively create definition with a factory that accepts runtime arguments, so that there are two ways to resolve the component - with auto-wiring just calling `resolve()` or by calling `resolve(arguments:...)` and providing those runtime arguments. To make an intention clear specify names and types of dependencies that are supposed to be passed as arguments to `resolve(arguments:)` and not resolved by auto-wiring.
 
 ```swift
 //use such registration style when you plan to use auto-wiring to resolve `APIClient`
 container.register { APIClientImp(credentialsStorage: $0) as APIClient }
-//this style can be an alternative for concrete components
-container.register(factory: APIClientImp.init)
 
 //use such registration style when you plan to pass dependency as runtime argument
 container.register { (url: NSURL) in APIClientImp(url: url) as APIClient }
 ```
 
 When you will read your configuration after some time the intention will be clear for you. Also you can add parameters type annotations what will also improve readability and compile speed.
+
+###Registering using initializers/factory methods (v 5.0)
+
+In Swift methods can be used in place of closures of the same type. So you can register your components in a several ways.
+
+The most common way will be:
+```swift
+container.register { APIClientImp(...) as APIClient }
+``` 
+
+Alternatively you can register using initializer/factory method:
+
+```swift
+container.register(type: APIClient, factory: APIClientImp.init)
+```
+
+`type` parameter is optional and by default will be inferred as a return type of a closure/initializer/factory method. So if you don't provide it when using initializer you will register concrete type instead of abstraction:
+
+```swift
+container.register(factory: APIClientImp.init)
+try container.resolve() as APIClient //fails
+try container.resolve() as APIClientImp //succeeds
+```
 
 ###Registering existing instances
 
