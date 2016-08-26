@@ -23,12 +23,7 @@ container.register(.Unique) { ServiceImp() as Service }
 
 Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `Unique` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default scope.
 
-If you want to register component as a concrete type you can omit `as` operator or provide initializer as a factory parameter instead of using closure:
-
-```swift
-container.register { ServiceImp() }
-container.register(factory: ServiceImp.init)
-```
+See also: [Registering using initializers/factory methods](https://github.com/AliSoftware/Dip/wiki/Tips-&-Tricks#registering-using-initializersfactory-methods-v-50)
 
 ### Constructor injection
 
@@ -52,7 +47,7 @@ If all the constructor dependencies are also registered in the container you can
 
 ```swift
 container.register(.Unique) { ServiceImp() as Service }
-  .resolveDependencies { container, service in 
+  .resolvingProperties { container, service in 
     service.repository = try container.resolve() as ServiceRepository
 }
 ```
@@ -67,14 +62,15 @@ container.register(.Unique) { () -> Service in
 }
 ```
 
-But with `resolveDependencies` block registration looks cleaner.
+See also: [Auto-injection](auto-injection)
 
 ### Method injection
-When component is resolved you can call any method on it providing its dependency resolved by the container. You can do that either in factory block or `resolveDependencies` block.
+
+When component is resolved you can call any method on it providing its dependency resolved by the container. You can do that either in factory block or `resolvingProperties` block.
 
 ```swift
 container.register(.Unique) { ServiceImp() as Service }
-  .resolveDependencies { container, service in 
+  .resolvingProperties { container, service in 
     service.repository = try container.resolve() as ServiceRepository
     service.doSomething(withSomething: container.resolve())
 }
@@ -103,16 +99,20 @@ let service = try! container.resolve() as Service
 You can use weakly typed `resolve` methods if a type that you want to resolve is unknown at compile time:
 
 ```swift
-let service = try! container.resolve(Service.self) as! Service
+func resolveType(type: Any.Type) -> Any? {
+  return try? container.resolve(type)
+}
 ```
 
 ### Resetting container
 
 Sometimes in tests you may need to register some mock implementation of the dependency just for one test. Then in `tearDown` method you can reset the container and configure it again in `setUp` method. You can also remove or add individual definitions. Use these methods only in tests, not in production code.
 
+> Note: it makes more sense to use this in integration tests when you test several real components together but need to temporary replace one or few of them with mocks. In unit tests you will not need this as you can provide dependencies manually using constructor/property/method injection without even touching container.
+
 ### Bootstrapping
 
-You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove definitions from the container, you will only be able to completely reset it.
+You can "bootstrap" your container configuration preventing it from any changes. After you call `bootstrap` method you will not be able to add new or remove definitions from the container, you will only be able to completely reset it. Also when bootstrapped container will instantiate components registered with `EagerSingleton` scope.
 
 ### Thread safety
 
