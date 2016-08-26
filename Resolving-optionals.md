@@ -1,4 +1,4 @@
-Dip can inject dependencies defined as optionals (both with `?` and `!`) either in constructor or in property. That can be handy if you don't want to explicitly specify the type that you want to resolve and to rely on Swift type inference.
+Dip can inject dependencies defined as optionals (both with `?` and `!`) either in constructor or in a property. That can be handy if you don't want to rely on Swift type inference instead of explicitly specifying the type that you want to resolve.
 
 Let's say you have some service with optional constructor or property dependency:
 
