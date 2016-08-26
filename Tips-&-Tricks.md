@@ -54,10 +54,10 @@ You can easily register value types or any "primitive" values in a container:
 container.register(tag: "api") { NSURL(string: ...)! }
 container.register { try APIClientImp(url: container.resolve(tag: "api") as NSURL) as APIClient }
 
-let container = try! container.resolve(tag: "api") as APIClient
+let container = try! container.resolve() as APIClient
 ```
 
-This will perfectly fit auto-wiring:
+This will perfectly fit with auto-wiring:
 
 ```swift
 container.register(tag: "api") { NSURL(string: ...)! }
@@ -65,6 +65,8 @@ container.register { try APIClientImp(url: $0) as APIClient }
 
 let container = try! container.resolve(tag: "api") as APIClient
 ```
+
+When auto-wiring container will fallback to untagged definition for `APIClient` but will pass through the tag to resolve each of initializer dependencies.
 
 ###Resolving multiple instances
 
