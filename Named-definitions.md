@@ -29,3 +29,5 @@ print(network.baseURL) // http://prod.myapi.com/api/
 ```
 
 If all definitions of the component are registered with a tag then you will not be able to resolve this component without providing a tag.
+
+See also: [Resolving multiple instances](https://github.com/AliSoftware/Dip/wiki/Tips-&-Tricks#resolving-multiple-instances)
