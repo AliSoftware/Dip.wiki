@@ -6,7 +6,7 @@ container.register(.Shared) {
 }
 
 container.register(.Shared) { ServerImp() as Server }
-    .resolveDependencies { container, server in 
+    .resolvingProperties { container, server in 
         server.client = try container.resolve() as Client
 }
 ```
