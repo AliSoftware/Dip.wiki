@@ -109,7 +109,7 @@ class ConcreteService: BaseService {
 }
 ```
 
-> Note: currently Swift does not allow to override in extensions so you will have to implement `resolveDependencies(_: DependencyContainer)` in a subclass itself.
+Currently Swift does not allow to override in extensions so you will have to implement `resolveDependencies(_: DependencyContainer)` in a subclass itself. Or you can define a dummy subclass, like `ResolvableConcreteService` in the composition root, implement `resolveDependencies(_: DependencyContainer)` in it and register it in the container instead of `ConcreteService`. This way you can avoid coupling of your code with Dip.
 
 You can also use auto-injection to inject properties. Inherited auto-injected properties will be automatically resolved when resolving sub class. Note that container will resolve properties iterating inheritance chain from a sub class to its super class. So first it will resolve properties of sub class and then inherited properties from its super class and so on. That sequence corresponds to the order in which instance properties with initial values are initialised when you create a new instance of a sub class.
 
