@@ -43,13 +43,14 @@ But that will leave us with redundant definition for concrete type and will make
 The last approach is to use _type forwarding_. Using type forwarding we can reuse single definition to resolve several types.
 
 ```swift
-let output = container.register(.Shared) { ListPresenter() as ListInteractorOutput }
-container.register(output, type: ListModuleInterface.self)
-container.register(output, type: AddModuleDelegate.self)
+let listPresenter = container.register(.Shared) { ListPresenter() }
+container.register(listPresenter, type: ListInteractorOutput.self)
+container.register(listPresenter, type: ListModuleInterface.self)
+container.register(listPresenter, type: AddModuleDelegate.self)
 
 //or
-container.register(.Shared) { ListPresenter() as ListInteractorOutput }
-  .implements(ListModuleInterface.self, AddModuleDelegate.self)
+container.register(.Shared) { ListPresenter() }
+  .implements(ListInteractorOutput.self, ListModuleInterface.self, AddModuleDelegate.self)
 ```
 
 Now when resolving any of these types container will use the same definition and as it is register in `Shared` scope will reuse resolved instance in a single object graph.
