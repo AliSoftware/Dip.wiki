@@ -54,6 +54,8 @@ container.register(.Shared) { ListPresenter() as ListInteractorOutput }
 
 Now when resolving any of these types container will use the same definition and as it is register in `Shared` scope will reuse resolved instance in a single object graph.
 
-Unfortunately Swift does not (currently) provide a way to ensure type safety of such registrations. It will not warn you if the component resolved by definition does not implement type that you try to resolve. That will cause a container to throw `DefinitionNotFound` error.
+Unfortunately Swift does not (currently) provide a way to ensure type safety of such registrations. It will not warn you if the component resolved by definition does not implement type that you try to resolve. That will cause a container to throw `InvalidType` error.
 
-When registering type-forwarding definition container will effectively create another definition and establish a link between it and the original definition. So the same overriding rules are applied for such definitions. You can tag them add provide custom `resolvingProperties` block (it will be called after `resolvingProperties` callback of original definition).
+When registering type-forwarding definition container will effectively create another definition and establish a link between it and the original definition. So the same overriding rules are applied for such definitions. You can tag them and provide custom `resolvingProperties` block (it will be called after `resolvingProperties` callback of original definition).
+
+Container also uses type-forwarding internally to be able to resolve optionals. 
