@@ -84,6 +84,14 @@ container.register(tag: Services.Outlook) { OutlookService() as ThirdPartyEmailS
 let allServices: [ThirdPartyEmailService] = try Services.allValues.map(container.resolve(tag:))
 ```
 
+###Resolving & inheritance (v 5.0)
+
+Swift runtime does not provide any information about inheritance relationships between classes so container can not automatically invoke definition for super class when you are resolving it's sub class. To solve that you can extract resoling of inherited properties in a separate method and call it from `resolvingProperties` block of sub classes definitions. 
+
+Alternatively you can utilise `Resolvable` protocol method `resolveDependencies(_:DependencyContainer)`. This method will be called right after container creates an instance. With it if you need to resolve dependencies from super class just call this method on `super` as you usually do when overriding methods.
+
+You can also use auto-injection to inject properties. Inherited auto-injected properties will be automatically resolved when resolving sub class. Note that container will resolve properties iterating inheritance chain from a sub class to its super class. So first it will resolve properties of sub class and then inherited properties from its super class and so on. That sequence corresponds to the order in which instance properties with initial values are initialised when you create a new instance of a sub class.
+
 ###Service locator anti-pattern
 
 When using any DI container it is very easy to end up with [Service Locator anti-pattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorisanAnti-Pattern/). Service locator is some service that you query for dependencies instead of creating them manually. It may seem that it is the same as DI container. And indeed it can be implemented the same way as DI container. The difference that makes it an anti-pattern is not the implementations, but how you use it. When you access DI container directly from you classes instead of passing dependencies with constructor, property or method injection - you are making it a service locator. Then it is just a replacement of direct constructor call.
