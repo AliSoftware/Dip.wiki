@@ -88,7 +88,28 @@ let allServices: [ThirdPartyEmailService] = try Services.allValues.map(container
 
 Swift runtime does not provide any information about inheritance relationships between classes so container can not automatically invoke definition for super class when you are resolving it's sub class. To solve that you can extract resoling of inherited properties in a separate method and call it from `resolvingProperties` block of sub classes definitions. 
 
-Alternatively you can utilise `Resolvable` protocol method `resolveDependencies(_:DependencyContainer)`. This method will be called right after container creates an instance. With it if you need to resolve dependencies from super class just call this method on `super` as you usually do when overriding methods.
+Alternatively you can utilise `Resolvable` protocol method `resolveDependencies(_:DependencyContainer)`. This method will be called right after container creates an instance. With it if you need to resolve dependencies from super class just call this method on `super` as you usually do when overriding methods. Note that it is not required to register super class in the container if you are not going to resolve it.
+
+```swift
+container.register() { ConcreteService() }
+
+class BaseService: Resolvable {
+      
+  func resolveDependencies(_ container: DependencyContainer) {
+    //resolve base dependencies using container
+  }
+}
+    
+class ConcreteService: BaseService {
+
+  override func resolveDependencies(_ container: DependencyContainer) {
+    super.resolveDependencies(container)
+    //resolve concrete service dependencies
+  }
+}
+```
+
+> Note: currently Swift does not allow to override in extensions so you will have to implement `resolveDependencies(_: DependencyContainer)` in a subclass itself.
 
 You can also use auto-injection to inject properties. Inherited auto-injected properties will be automatically resolved when resolving sub class. Note that container will resolve properties iterating inheritance chain from a sub class to its super class. So first it will resolve properties of sub class and then inherited properties from its super class and so on. That sequence corresponds to the order in which instance properties with initial values are initialised when you create a new instance of a sub class.
 
