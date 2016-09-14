@@ -53,7 +53,7 @@ container.register(.Shared) { ListPresenter() }
   .implements(ListInteractorOutput.self, ListModuleInterface.self, AddModuleDelegate.self)
 ```
 
-Now when resolving any of these types container will use the same definition and as it is register in `Shared` scope will reuse resolved instance in a single object graph.
+Now when resolving any of these types container will use the same definition and as it is registered in `Shared` scope will reuse instance resolved for one of implementing types in a single object graph.
 
 Unfortunately Swift does not (currently) provide a way to ensure type safety of such registrations. It will not warn you if the component resolved by definition does not implement type that you try to resolve. That will cause a container to throw `InvalidType` error.
 
