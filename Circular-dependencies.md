@@ -39,3 +39,8 @@ client.server // will be nil because no one reference `Server` instance strongly
 let server = try! container.resolve() as Server
 server.client.server  //will be not nil, because `server` is a strong reference to `Server` instance.
 ```
+
+It may happen that one of the instances involved in circular dependency will be instantiated twice (one that uses constructor injection). Then container will ignore the second instance and will use only the first one. If you want to avoid such situation you have two options:
+
+ - using property injection for both instances;
+ - refactoring your code to remove circular dependency. Instead of two instances referencing each other define the third instance on which they both will depend;
