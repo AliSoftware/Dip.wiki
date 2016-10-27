@@ -8,8 +8,8 @@ Dip provides 4 _scopes_ (or _life-time strategies_) that you can use to register
 You specify scope when you register dependency:
 
 ```swift
-container.register() { ServiceImp() as Service } //.Uniqie is a default
-container.register(.Shared) { ServiceImp() as Service }
+container.register() { ServiceImp() as Service } //.Shared is a default
+container.register(.Unique) { ServiceImp() as Service }
 container.register(.Singleton) { ServiceImp() as Service }
 ```
 
