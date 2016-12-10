@@ -66,7 +66,7 @@ container.register { try APIClientImp(url: $0) as APIClient }
 let container = try! container.resolve(tag: "api") as APIClient
 ```
 
-When auto-wiring container will fallback to untagged definition for `APIClient` but will pass through the tag to resolve each of initializer dependencies (see also: [Auto-wiring](auto-wiring)).
+When auto-wiring container will fallback to untagged definition for `APIClient` but will pass through the tag to resolve each of initializer dependencies (see also: [Auto-wiring](auto-wiring#note-on-named-definitions)).
 
 ###Resolving multiple instances
 
