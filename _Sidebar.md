@@ -8,5 +8,6 @@
 * [Auto-injection](auto-injection)
 * [Type-forwarding](type-forwarding)
 * [Containers collaboration](containers-collaboration)
+* [Dependency container context](Dependency-container-context)
 * [Storyboards integration](storyboards-integration)
 * [Tips & Tricks](Tips-&-Tricks)
