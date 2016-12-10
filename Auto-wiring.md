@@ -61,7 +61,8 @@ container.register(.singleton) { DataStore() }
 let devService = try! container.resolve(tag: "dev") as Service
 let prodService = try! container.resolve(tag: "prod") as Service
 
-devService.dataStore !== prodService.dataStore
+devService.config !== prodService.config //expected
+devService.dataStore !== prodService.dataStore //not expected
 ```
 
 To avoid that resolve these dependencies explicitly:
@@ -78,5 +79,6 @@ container.register(.singleton) { DataStore() }
 let devService = try! container.resolve(tag: "dev") as Service
 let prodService = try! container.resolve(tag: "prod") as Service
 
-devService.dataStore === prodService.dataStore
+devService.config !== prodService.config //still different instances as expected
+devService.dataStore === prodService.dataStore //shared instance now
 ```
