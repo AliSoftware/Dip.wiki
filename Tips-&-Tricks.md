@@ -24,7 +24,7 @@ container.register { APIClientImp(...) as APIClient }
 Alternatively you can register using initializer/factory method:
 
 ```swift
-container.register(type: APIClient, factory: APIClientImp.init)
+container.register(type: APIClient.self, factory: APIClientImp.init)
 ```
 
 `type` parameter is optional and by default will be inferred as a return type of a closure/initializer/factory method. So if you don't provide it when using initializer you will register concrete type instead of abstraction:
