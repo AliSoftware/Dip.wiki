@@ -6,7 +6,7 @@ container.register() { (url: String) in URLSessionNetworkLayer(baseURL: url) as 
 let network = try! container.resolve(arguments: "http://prod.myapi.com/api/") as NetworkLayer
 ```
 
-* Dip supports up to six runtime arguments. If that is not enougth you can extend `DependencyContainer` to support more arguments. However, if you find yourself thinking about adding more runtime arguments, stop and think about your design instead. Having too many dependencies could be a sign of some problem in your architecture, so we strongly suggest that you refrain from doing so; six runtime arguments is already a lot.
+* Dip supports up to 6 runtime arguments. If that is not enougth you can extend `DependencyContainer` to support more arguments. However, if you find yourself thinking about adding more runtime arguments, stop and think about your design instead. Having too many dependencies could be a sign of some problem in your architecture, so we strongly suggest that you refrain from doing so; six runtime arguments is already a lot.
 
 * Types, number and order of arguments matters and you can register different factories with different set of runtime arguments for the same protocol. To resolve using one of this factory you will need to pass runtime arguments of the same types, number and in the same order to `resolve` as you used in `register` method.
 
