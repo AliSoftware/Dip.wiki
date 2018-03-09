@@ -18,7 +18,7 @@ To register component in the container use `register` method. You need to provid
 
 ```swift
 let container = DependencyContainer()
-container.register(.Unique) { ServiceImp() as Service }
+container.register(.unique) { ServiceImp() as Service }
 ```
 
 Here we register `ServiceImp` as implementation of `Service` protocol. This component will use `Unique` scope which means that each instance of `ServiceImp` will be unique (see [scopes](scopes)). It is a default scope.
@@ -46,7 +46,7 @@ If all the constructor dependencies are also registered in the container you can
 `register` method will return a "definition" which describes how the component should be created. You can not do much with that object but optionally you can provide it a block that will be called after instance is created by container. In this block you can perform property injection. You can set this block only once per definition.
 
 ```swift
-container.register(.Unique) { ServiceImp() as Service }
+container.register(.unique) { ServiceImp() as Service }
   .resolvingProperties { container, service in 
     service.repository = try container.resolve() as ServiceRepository
 }
@@ -55,7 +55,7 @@ container.register(.Unique) { ServiceImp() as Service }
 You can also do the same right within a factory block:
 
 ```swift
-container.register(.Unique) { () -> Service in
+container.register(.unique) { () -> Service in
   let service = ServiceImp()
   service.repository = try container.resolve() as ServiceRepository
   return service
@@ -69,7 +69,7 @@ See also: [Auto-injection](auto-injection)
 When component is resolved you can call any method on it providing its dependency resolved by the container. You can do that either in factory block or `resolvingProperties` block.
 
 ```swift
-container.register(.Unique) { ServiceImp() as Service }
+container.register(.unique) { ServiceImp() as Service }
   .resolvingProperties { container, service in 
     service.repository = try container.resolve() as ServiceRepository
     service.doSomething(withSomething: container.resolve())
