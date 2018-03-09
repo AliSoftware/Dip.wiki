@@ -29,4 +29,4 @@ let network = try! container.resolve(arguments: "http://prod.myapi.com/api/") as
 
 ```
 
-> Warning: container does not check values of runtime arguments when resolving components. So if you try to resolve new instance with another values of runtime arguments you may get back the same instance as before depending on the scope used to register its type (`Shared` or only of singleton scopes)
+> Warning: container does not check values of runtime arguments when resolving components. So if you try to resolve new instance with another values of runtime arguments you may get back the same instance as before depending on the scope used to register its type (`shared` or only of singleton scopes)
